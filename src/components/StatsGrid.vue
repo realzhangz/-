@@ -6,17 +6,25 @@ const store = useHabitStore()
 
 // 使用计算属性替代函数
 const completedHabits = computed(() => {
-  return store.habits?.filter(h => h.completed).length || 0
+  if (store.habits && Array.isArray(store.habits)) {
+    return store.habits.filter(h => h.completed).length
+  }
+  return 0
 })
 
 const knowledgeCount = computed(() => {
-  return store.knowledge?.length || 0
+  if (store.knowledge && Array.isArray(store.knowledge)) {
+    return store.knowledge.length
+  }
+  return 0
 })
 
 const todayMood = computed(() => {
-  if (!store.todayData?.mood) return '😊'
-  const moodEmojis = ['', '😔', '😐', '🙂', '😊', '🤗']
-  return moodEmojis[store.todayData.mood] || '😊'
+  if (store.todayData && store.todayData.mood !== null && store.todayData.mood !== undefined) {
+    const moodEmojis = ['', '😔', '😐', '🙂', '😊', '🤗']
+    return moodEmojis[store.todayData.mood] || '😊'
+  }
+  return '😊'
 })
 </script>
 

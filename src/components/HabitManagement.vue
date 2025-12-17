@@ -11,7 +11,10 @@ const selectedFrequency = ref<number[]>([])
 
 // 计算任务统计
 const taskStats = computed(() => {
-  return store.getTaskStats()
+  if (store.getTaskStats) {
+    return store.getTaskStats()
+  }
+  return { total: 0, completed: 0 }
 })
 
 // 切换习惯完成状态
@@ -94,7 +97,7 @@ const getFrequencyClass = (day: number) => {
             :checked="habit.completed"
             @change="toggleHabit(habit.id)"
           >
-          <div class="task-text" :class="{ completed: habit.completed }">{{ habit.name }}</div>
+          <div class="task-text" :class="{ completed: habit.completed }">{{ habit?.name }}</div>
           <div class="task-actions">
             <button class="task-action-btn" @click="deleteHabit(habit.id)">
               <i class="fas fa-trash"></i>

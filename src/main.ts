@@ -14,9 +14,11 @@ app.mount('#app')
 
 // 初始化存储
 const store = useHabitStore()
-store.initializeApp().catch(error => {
+try {
+  store.initializeApp()
+} catch (error) {
   console.error('初始化存储失败:', error);
-});
+}
 
 // 定期保存数据
 setInterval(async () => {

@@ -553,9 +553,12 @@ export const useHabitStore = () => {
 
   // 获取任务统计
   const getTaskStats = () => {
-    const total = habits.value?.length || 0
-    const completed = habits.value?.filter(h => h.completed).length || 0
-    return { total, completed }
+    if (habits.value && Array.isArray(habits.value)) {
+      const total = habits.value.length
+      const completed = habits.value.filter(h => h.completed).length
+      return { total, completed }
+    }
+    return { total: 0, completed: 0 }
   }
 
   return {

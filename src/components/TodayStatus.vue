@@ -9,10 +9,15 @@ const weightValue = ref<number | null>(null)
 
 // 初始化数据
 onMounted(() => {
-  if (store.todayData?.mood) {
+  if (store.todayData && store.todayData.value && store.todayData.value.mood) {
+    selectedMood.value = store.todayData.value.mood
+  } else if (store.todayData && store.todayData.mood) {
     selectedMood.value = store.todayData.mood
   }
-  if (store.todayData?.weight) {
+  
+  if (store.todayData && store.todayData.value && store.todayData.value.weight) {
+    weightValue.value = store.todayData.value.weight
+  } else if (store.todayData && store.todayData.weight) {
     weightValue.value = store.todayData.weight
   }
 })
@@ -22,7 +27,9 @@ const selectMood = (mood: number) => {
   store.selectMood(mood)
 }
 
-const handleWeightChange = (value: string) => {
+const handleWeightChange = (e: Event) => {
+  const target = e.target as HTMLInputElement
+  const value = target?.value
   const weight = parseFloat(value)
   if (!isNaN(weight) && weight > 0) {
     weightValue.value = weight
@@ -87,7 +94,7 @@ const handleWeightChange = (value: string) => {
             type="number" 
             class="weight-input" 
             v-model="weightValue"
-            @change="handleWeightChange($event.target.value)"
+            @change="handleWeightChange"
             placeholder="请输入今日体重 (kg)" 
             step="0.1"
           >
